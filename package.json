@@ -61,6 +61,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage && node scripts/print-coverage-path.mjs",
     "lint": "biome check .",
+    "logo": "node scripts/gen-logo.mjs",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "ci": "biome ci .",

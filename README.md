@@ -1,5 +1,7 @@
 # DFH
 
+<img src="./assets/logo.svg" alt="DFH — Dot Frame Helper" width="600">
+
 **Dot Frame Helper** — a small, intuitive npm package for creating **pixel art** (dot art), usable from both the **API** and the **CLI**.
 
 - **Dot** — pixel art itself
@@ -144,6 +146,7 @@ When a palette is attached with `c.use(pal)`, small integers (`0`–`pal.length 
 |--------|-------------|
 | `scale` | Output scale (default `1`) |
 | `background` | Fill transparent pixels with this color |
+| `title` | (`toSVG` only) Accessible name, emitted as the SVG `<title>` element |
 
 ### `Palette`
 
@@ -194,6 +197,25 @@ pal.add('#34495e');
 - RGB array: `'[52,152,219]'` (quote required)
 - Transparent: `transparent` / `none`
 - Palette index: `@2`
+
+---
+
+## Agent skill
+
+DFH ships a ready-to-use **agent skill** (`skills/dfh/SKILL.md`) that teaches coding agents how to generate pixel art with DFH — color format tables, CLI recipes, and export examples. It is included both in this repository and in the published npm package.
+
+Install it into your agent's skills directory:
+
+```bash
+# from the installed npm package
+cp -r node_modules/dfh/skills/dfh ~/.claude/skills/   # Claude Code
+cp -r node_modules/dfh/skills/dfh ~/.copilot/skills/  # GitHub Copilot CLI
+
+# or from a clone of this repository
+cp -r skills/dfh <your-agent-skills-dir>/
+```
+
+Once installed, ask your agent something like "create a pixel-art sprite with dfh" and it will pick up the bundled recipes automatically.
 
 ---
 

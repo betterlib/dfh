@@ -18,6 +18,8 @@ src/
 bin/dfh               # git-tracked bin wrapper -> dist/cli/index.cjs
 test/                 # vitest suites
 skills/dfh/           # agent skill for generating pixel art with dfh
+scripts/gen-logo.mjs  # regenerates assets/logo.* and assets/icon.* via dfh itself (needs `pnpm build` first)
+assets/               # generated logo/icon (committed; not published to npm)
 ```
 
 ## Commands

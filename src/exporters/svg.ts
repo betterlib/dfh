@@ -6,6 +6,12 @@ export interface SvgOptions {
   scale?: number;
   /** When set, prepend a full-canvas background rect with this packed color. */
   background?: number;
+  /** Accessible name for the graphic; emitted as the SVG `<title>` element. */
+  title?: string;
+}
+
+function escapeXml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 /**
@@ -26,6 +32,11 @@ export function toSvg(
   parts.push(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges">`,
   );
+
+  if (opts?.title !== undefined) {
+    // Per the SVG spec, <title> should be the first child of <svg>.
+    parts.push(`<title>${escapeXml(opts.title)}</title>`);
+  }
 
   if (opts?.background !== undefined) {
     parts.push(`<rect width="${width}" height="${height}" fill="${toHexRgb(opts.background)}"/>`);
