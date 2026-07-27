@@ -202,10 +202,11 @@ export class Canvas {
   }
 
   /** Export as SVG. Returns a string when no path is given. */
-  async toSVG(path?: string, opts?: ExportOptions): Promise<string | void> {
-    const svgOpts: { scale?: number; background?: number; path?: string } = {};
+  async toSVG(path?: string, opts?: ExportOptions & { title?: string }): Promise<string | void> {
+    const svgOpts: { scale?: number; background?: number; title?: string; path?: string } = {};
     if (opts?.scale !== undefined) svgOpts.scale = opts.scale;
     if (opts?.background !== undefined) svgOpts.background = this.#resolve(opts.background);
+    if (opts?.title !== undefined) svgOpts.title = opts.title;
     if (path !== undefined) svgOpts.path = path;
     return writeSvg(this.width, this.height, this.pixels, svgOpts);
   }

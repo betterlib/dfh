@@ -75,6 +75,14 @@ describe('exporters', () => {
       expect(svg).toContain('width="16" height="16"');
       expect(svg).toContain('viewBox="0 0 2 2"');
     });
+
+    it('emits an accessible title as the first child', async () => {
+      const c = new Canvas(1, 1).dot(0, 0, '#fff');
+      const svg = (await c.toSVG(undefined, { title: 'My <pixel> & art' })) as string;
+      const titlePos = svg.indexOf('<title>My &lt;pixel&gt; &amp; art</title>');
+      expect(titlePos).toBeGreaterThan(-1);
+      expect(titlePos).toBeLessThan(svg.indexOf('<rect'));
+    });
   });
 
   describe('ASCII', () => {
