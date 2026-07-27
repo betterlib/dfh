@@ -1,9 +1,9 @@
 ---
 name: dfh
-description: Generate pixel art (dot art) images and animations with the dfh package. Use when asked to create sprites, icons, pixel-art PNGs/SVGs/GIFs, or when the user wants code that draws pixel art programmatically via the dfh API or the dfh CLI.
+description: Generate pixel art (dot art) images and animations with the DFH package. Use when asked to create sprites, icons, pixel-art PNGs/SVGs/GIFs, or when the user wants code that draws pixel art programmatically via the DFH API or the DFH CLI.
 ---
 
-# dfh — Pixel Art Generation
+# DFH — Pixel Art Generation
 
 `dfh` (Dot Frame Helper) creates pixel art from code. Same verbs (`dot`, `line`, `rect`, `fill`, ...) work from the API and the CLI.
 

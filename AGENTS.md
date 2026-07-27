@@ -1,6 +1,6 @@
-# dfh — Agent Guide
+# DFH — Agent Guide
 
-**dfh (Dot Frame Helper)** is a small, intuitive npm package for creating **pixel art** (dot art), usable from both a TypeScript/JavaScript **API** and a **CLI**.
+**DFH (Dot Frame Helper)** is a small, intuitive npm package for creating **pixel art** (dot art), usable from both a TypeScript/JavaScript **API** and a **CLI**.
 
 - Dual package: **ESM** (`dist/index.js`) + **CJS** (`dist/index.cjs`)
 - Core has a minimal dependency footprint; PNG/GIF encoders are the only heavy deps

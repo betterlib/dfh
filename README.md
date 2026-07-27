@@ -1,4 +1,4 @@
-# dfh
+# DFH
 
 **Dot Frame Helper** — a small, intuitive npm package for creating **pixel art** (dot art), usable from both the **API** and the **CLI**.
 
