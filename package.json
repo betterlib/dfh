@@ -50,15 +50,22 @@
     "node": ">=22",
     "pnpm": ">=10"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage && node scripts/print-coverage-path.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
+    "ci": "biome ci .",
+    "check": "pnpm lint && pnpm typecheck",
+    "check:package": "pnpm build && publint && attw --pack . --ignore-rules no-resolution && node scripts/smoke.mjs",
     "prepack": "pnpm run build"
   },
   "dependencies": {
@@ -68,9 +75,11 @@
     "gifenc": "^1.0.3"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.5.5",
     "@types/node": "^26.1.1",
     "@vitest/coverage-v8": "^4.1.10",
+    "publint": "^0.3.22",
     "tsdown": "^0.21.10",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"
