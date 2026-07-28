@@ -1,5 +1,6 @@
 import { Command } from 'commander';
 import consola from 'consola';
+import pkg from '../../package.json' with { type: 'json' };
 import { registerAnim } from './commands/anim.js';
 import { registerAscii } from './commands/ascii.js';
 import { registerDraw } from './commands/draw.js';
@@ -13,7 +14,7 @@ export function createProgram(): Command {
   program
     .name('dfh')
     .description('Dot Frame Helper — create pixel art from the shell')
-    .version('0.1.0')
+    .version(pkg.version, '-v, --version')
     .option('--quiet', 'suppress progress output');
 
   program.hook('preAction', (thisCommand) => {
@@ -36,7 +37,9 @@ export async function run(argv: readonly string[] = process.argv): Promise<void>
   const program = createProgram();
   program.exitOverride();
   try {
-    await program.parseAsync(argv);
+    // Normalize `-V` (capital) to `-v` so both short flags print the version.
+    const normalized = argv.map((a) => (a === '-V' ? '-v' : a));
+    await program.parseAsync(normalized);
   } catch (err) {
     if (err instanceof Error && 'exitCode' in err) {
       // commander-generated exits (help/version/usage errors).
