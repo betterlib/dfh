@@ -4,6 +4,7 @@ import { parseCanvasJson, serializeCanvas } from '../exporters/json.js';
 import { encodePng } from '../exporters/png.js';
 import { flattenOver } from '../exporters/rgba.js';
 import { writeSvg } from '../exporters/svg.js';
+import { type ImportOptions, importImage } from '../importers/image.js';
 import {
   type ColorInput,
   type PackedColor,
@@ -228,6 +229,15 @@ export class Canvas {
     const palette = Palette.fromJSON(data.palette);
     if (palette) canvas.use(palette);
     canvas.pixels.set(data.pixels);
+    return canvas;
+  }
+
+  /**
+   * Import a PNG image as a canvas, downscaling by block-averaging and
+   * optionally quantizing colors. See `importImage()` for option details.
+   */
+  static async fromImage(path: string, opts?: ImportOptions): Promise<Canvas> {
+    const { canvas } = await importImage(path, opts);
     return canvas;
   }
 

@@ -4,6 +4,7 @@ import { registerAnim } from './commands/anim.js';
 import { registerAscii } from './commands/ascii.js';
 import { registerDraw } from './commands/draw.js';
 import { registerExport } from './commands/export.js';
+import { registerImport } from './commands/import.js';
 import { registerNew } from './commands/new.js';
 
 /** Build the root command (exported for testing). */
@@ -26,6 +27,7 @@ export function createProgram(): Command {
   registerExport(program);
   registerAscii(program);
   registerAnim(program);
+  registerImport(program);
   return program;
 }
 

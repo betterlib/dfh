@@ -71,6 +71,25 @@ anim.add(f => f.dot(0, 0, '#000'))
 await anim.toGIF('walk.gif');
 ```
 
+### Importing an image
+
+Dot-ify an existing PNG: downscale by block-averaging and optionally reduce colors (bit-depth presets or median-cut to N colors, with optional Floyd–Steinberg dithering).
+
+```ts
+import { importImage, Canvas } from 'dfh';
+
+const { canvas } = await importImage('photo.png', {
+  scale: 8,            // source pixels per output dot
+  colors: 16,          // 'full' | 'rgb565' | 'rgb332' | 'rgb222' | N
+  dither: true,        // Floyd–Steinberg
+  background: '#fff',  // flatten transparency
+});
+await canvas.toPNG('pixel.png', { scale: 4 });
+
+// or via the static helper
+const c = await Canvas.fromImage('photo.png', { scale: 8, colors: 'rgb565' });
+```
+
 ---
 
 ## Quick start (CLI)
@@ -92,6 +111,11 @@ dfh draw sprite.json \
 dfh export sprite.json out.png --scale 8
 dfh export sprite.json out.svg --scale 8
 dfh ascii sprite.json
+
+# Import a PNG (downscale + quantize)
+dfh import photo.png -o sprite.json --scale 8 --colors 16 --dither
+dfh import photo.png -o sprite.json --scale 4 --colors rgb565
+dfh import photo.png -o sprite.json --scale 2 --palette palette.json
 ```
 
 ---

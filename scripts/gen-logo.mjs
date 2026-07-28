@@ -78,8 +78,8 @@ await mkdir('assets', { recursive: true });
 const WORDMARK = 'DOT FRAME HELPER';
 const textW = measureText(WORDMARK);
 
-// Logo: 9x9 icon + 2px gap + wordmark, vertically centered in 9px.
-const logoW = 9 + 2 + textW;
+// Logo: 9x9 icon + 2px gap + wordmark + 1px right padding, vertically centered in 9px.
+const logoW = 9 + 2 + textW + 1;
 const logo = new Canvas(logoW, 9).use(pal).bg(BG);
 drawDotFrame(logo, 0, 0);
 drawText(logo, WORDMARK, 11, 2);

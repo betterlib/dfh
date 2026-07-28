@@ -10,3 +10,9 @@ export {
   unpackRgba,
 } from './core/color.js';
 export { Palette } from './core/Palette.js';
+export {
+  type ColorMode,
+  type ImportOptions,
+  type ImportResult,
+  importImage,
+} from './importers/image.js';
