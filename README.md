@@ -116,6 +116,9 @@ dfh ascii sprite.json
 dfh import photo.png -o sprite.json --scale 8 --colors 16 --dither
 dfh import photo.png -o sprite.json --scale 4 --colors rgb565
 dfh import photo.png -o sprite.json --scale 2 --palette palette.json
+# Import directly to PNG/SVG (output format chosen by extension)
+dfh import photo.png -o dot.png --scale 8 --colors 16 --dither --export-scale 8
+dfh import photo.png -o dot.svg --scale 8 --colors 32
 ```
 
 ---

@@ -67,6 +67,9 @@ dfh anim export walk.json walk.gif --scale 4
 dfh import photo.png -o sprite.json --scale 8 --colors 16 --dither
 dfh import photo.png -o sprite.json --scale 4 --colors rgb565
 dfh import photo.png -o sprite.json --scale 2 --palette palette.json
+# Import directly to PNG/SVG (skip the JSON step)
+dfh import photo.png -o dot.png --scale 8 --colors 16 --dither --export-scale 8
+dfh import photo.png -o dot.svg --scale 8 --colors 32
 ```
 
 Rules of thumb:
@@ -115,6 +118,7 @@ On the CLI, attach `--palette palette.json` and use `@2`.
 - GIF uses a single global palette quantized from the first frame — keep the first frame representative.
 - `dfh import` only decodes PNG (8/16-bit, any channel count). Convert JPEG/WebP/etc. to PNG first.
 - `--scale` on import is a **downscale** factor (source pixels per output dot), unlike export where it is an upscale.
+- `dfh import -o` output format is chosen by extension: `.json` → canvas JSON, `.png`/`.svg` → direct image (use `--export-scale` to control the output resolution, default 8).
 - Bit-depth presets (`rgb565`/`rgb332`/`rgb222`) mask each channel and re-expand to 8-bit; `rgb222`/`rgb332` also attach a palette. Numeric `--colors N` uses median-cut quantization and always attaches a palette of ≤N colors.
 - Dithering (Floyd–Steinberg) only takes effect when a quantization mode or palette is set; `--colors full --dither` is a no-op.
 
