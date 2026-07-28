@@ -15,7 +15,7 @@ description: Generate pixel art (dot art) images and animations with the DFH pac
 ## API quick start
 
 ```ts
-import { Canvas, Palette, Animation } from 'dfh';
+import { Canvas, Palette, Animation, importImage } from 'dfh';
 
 // Still image
 const c = new Canvas(16, 16);            // starts fully transparent
@@ -36,6 +36,11 @@ const anim = new Animation(16, 16, { fps: 8 });
 anim.add(f => f.dot(0, 0, '#000'))
     .add(f => f.dot(1, 0, '#000'));
 await anim.toGIF('walk.gif', { scale: 4 });
+
+// Import a PNG: downscale + quantize
+const { canvas } = await importImage('photo.png', { scale: 8, colors: 16, dither: true });
+await canvas.toPNG('pixel.png', { scale: 4 });
+// or: const canvas = await Canvas.fromImage('photo.png', { scale: 8, colors: 'rgb565' });
 ```
 
 ## CLI quick start
@@ -57,6 +62,11 @@ dfh anim new 16x16 --fps 8 -o walk.json
 dfh anim add walk.json --dot "0,0 #000"
 dfh anim add walk.json --dot "1,0 #000"
 dfh anim export walk.json walk.gif --scale 4
+
+# Import a PNG and dot-ify it (downscale + color quantization)
+dfh import photo.png -o sprite.json --scale 8 --colors 16 --dither
+dfh import photo.png -o sprite.json --scale 4 --colors rgb565
+dfh import photo.png -o sprite.json --scale 2 --palette palette.json
 ```
 
 Rules of thumb:
@@ -103,6 +113,10 @@ On the CLI, attach `--palette palette.json` and use `@2`.
 - Out-of-range coordinates are silently clipped (API: `{ strict: true }` to throw).
 - Small integers are palette indices **only** when a palette is attached; otherwise `0`–`0xffffff` are hex colors.
 - GIF uses a single global palette quantized from the first frame — keep the first frame representative.
+- `dfh import` only decodes PNG (8/16-bit, any channel count). Convert JPEG/WebP/etc. to PNG first.
+- `--scale` on import is a **downscale** factor (source pixels per output dot), unlike export where it is an upscale.
+- Bit-depth presets (`rgb565`/`rgb332`/`rgb222`) mask each channel and re-expand to 8-bit; `rgb222`/`rgb332` also attach a palette. Numeric `--colors N` uses median-cut quantization and always attaches a palette of ≤N colors.
+- Dithering (Floyd–Steinberg) only takes effect when a quantization mode or palette is set; `--colors full --dither` is a no-op.
 
 ## Verifying output
 
