@@ -2,11 +2,9 @@ name: pr-labeler
 
 # Labels PRs from two sources: the PR template's checkboxes (bug/enhancement/others) and the
 # base branch (to main/to others), plus a conflict label from the PR's mergeable state.
-# Uses pull_request_target (not pull_request) so labeling also works for PRs opened from forks.
-# actions/checkout here defaults to github.sha, i.e. the base branch's own code — never the PR's
-# (possibly untrusted) head — so running scripts/pr-labeler/*.cjs from it is safe.
+# Uses pull_request, because the betterlib org blocks pull_request_target on public repos. PRs from forks get a read-only token, so they are not labeled.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, edited]
   issue_comment:
     types: [created]
@@ -20,7 +18,7 @@ permissions:
 jobs:
   checkbox-and-branch-labels:
     if: >-
-      github.event_name == 'pull_request_target' ||
+      github.event_name == 'pull_request' ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request)
     runs-on: ubuntu-latest
     steps:
@@ -33,7 +31,7 @@ jobs:
 
   conflict-label:
     if: >-
-      github.event_name == 'pull_request_target' ||
+      github.event_name == 'pull_request' ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request)
     runs-on: ubuntu-latest
     steps:
