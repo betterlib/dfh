@@ -1,12 +1,20 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.5/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!dist", "!coverage", "!.private", "!pnpm-lock.yaml"]
+    "includes": [
+      "**",
+      "!dist",
+      "!coverage",
+      "!.private",
+      "!pnpm-lock.yaml",
+      "!**/*.md",
+      "!**/*.yml"
+    ]
   },
   "formatter": {
     "enabled": true,
