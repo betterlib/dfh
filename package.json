@@ -8,13 +8,13 @@
     "art",
     "image"
   ],
-  "homepage": "https://github.com/otnc/dfh#readme",
+  "homepage": "https://github.com/betterlib/dfh#readme",
   "bugs": {
-    "url": "https://github.com/otnc/dfh/issues"
+    "url": "https://github.com/betterlib/dfh/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/otnc/dfh.git"
+    "url": "git+https://github.com/betterlib/dfh.git"
   },
   "license": "MIT",
   "author": "otoneko.",
