@@ -1,6 +1,6 @@
 {
   "name": "dfh",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Dot Frame Helper — a small, intuitive npm package for creating pixel art (dot art), usable from both the API and the CLI.",
   "keywords": [
     "dot",
